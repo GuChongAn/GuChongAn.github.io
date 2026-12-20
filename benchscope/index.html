@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BenchScope discovers semantic capability demands from benchmark items and grounds them in system behavior."
+    />
+    <meta name="theme-color" content="#f6f5ef" />
+    <title>BenchScope — What Do Benchmarks Measure?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <a class="wordmark" href="#top" aria-label="BenchScope home">
+        <span class="wordmark-mark" aria-hidden="true">B</span>
+        <span>BenchScope</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#systems">Systems</a>
+        <a href="#factors">Factor atlas</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section-shell" aria-labelledby="paper-title">
+        <div class="eyebrow"><span>ICLR 2027</span></div>
+        <h1 id="paper-title">What Do Benchmarks Measure?</h1>
+        <p class="hero-subtitle">Discovering Benchmark Demands and Grounding System Capabilities</p>
+
+        <div class="paper-meta">
+          <p class="authors">
+            <span>Shuhao&nbsp;Hu<sup>1</sup></span>,
+            <span>Xin&nbsp;Wang<sup>1</sup></span>,
+            <span>Miaobo&nbsp;Hu<sup>2</sup></span>,
+            <span>Liang&nbsp;Shuai<sup>1</sup></span>,
+            <span>Rui&nbsp;Chen<sup>1</sup></span>,
+            <span>Yuanye&nbsp;He</span>,
+            <span>Xiaobo&nbsp;Guo<sup>1</sup></span>,
+            <span>Cong&nbsp;Xue<sup>1</sup></span>,
+            <span>Ji&nbsp;Xiang<sup>1</sup></span>
+          </p>
+          <p><sup>1</sup> Institute of Information Engineering</p>
+          <p><sup>2</sup> University of the Chinese Academy of Sciences</p>
+        </div>
+
+        <div class="paper-links" aria-label="Project links">
+          <a href="#benchmarks">Explore benchmarks ↓</a>
+          <a href="#systems">Compare systems ↓</a>
+          <a href="#factors">Browse factors ↓</a>
+        </div>
+      </section>
+
+      <section class="hero-figure section-shell" aria-labelledby="hero-figure-title">
+        <div class="figure-copy">
+          <p class="section-kicker">The BenchScope method</p>
+          <h2 id="hero-figure-title">Benchmarks are more than scores.</h2>
+          <p>
+            BenchScope learns sparse semantic demands from benchmark items without seeing system
+            responses, then grounds those demands with a capability-anchored item response model.
+            The result explains both <em>what a benchmark emphasizes</em> and <em>where systems differ</em>.
+          </p>
+        </div>
+
+        <div class="method-strip" aria-label="BenchScope method overview">
+          <article>
+            <span class="method-number">01</span>
+            <h3>Discover</h3>
+            <p>Recover recurring semantic factors from item content with a sparse autoencoder.</p>
+          </article>
+          <div class="method-arrow" aria-hidden="true">→</div>
+          <article>
+            <span class="method-number">02</span>
+            <h3>Ground</h3>
+            <p>Test which semantic distinctions explain independent system response patterns.</p>
+          </article>
+          <div class="method-arrow" aria-hidden="true">→</div>
+          <article>
+            <span class="method-number">03</span>
+            <h3>Interpret</h3>
+            <p>Read benchmark demand profiles and system specializations on the same axes.</p>
+          </article>
+        </div>
+
+        <div class="headline-results" aria-label="Headline results">
+          <div><strong>7</strong><span>agent benchmarks</span></div>
+          <div><strong>147</strong><span>stable semantic factors</span></div>
+          <div><strong>7 / 7</strong><span>benchmarks with lower held-out log loss</span></div>
+          <div><strong>0</strong><span>response labels used for discovery</span></div>
+        </div>
+      </section>
+
+      <section class="content-section section-shell" id="benchmarks" aria-labelledby="benchmark-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">01 / Benchmark understanding</p>
+            <h2 id="benchmark-title">What does each benchmark demand?</h2>
+          </div>
+          <p>
+            Select a benchmark to inspect its semantic demand composition. Demand mass is the
+            share of normalized item-side factor activation assigned to each high-level category.
+          </p>
+        </div>
+
+        <div class="control-row">
+          <label for="benchmark-select">Benchmark</label>
+          <select id="benchmark-select"></select>
+        </div>
+
+        <div class="benchmark-overview">
+          <div class="benchmark-profile-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-label">Semantic demand profile</p>
+                <h3 id="benchmark-profile-name">—</h3>
+              </div>
+              <span id="benchmark-domain" class="quiet-label">—</span>
+            </div>
+            <p id="evidence" aria-live="polite"></p>
+            <div id="benchmark-bars" class="bar-chart" aria-live="polite"></div>
+          </div>
+
+          <aside class="benchmark-facts" aria-label="Selected benchmark statistics">
+            <div><span>Items</span><strong id="stat-items">—</strong></div>
+            <div><span>Systems</span><strong id="stat-systems">—</strong></div>
+            <div><span>Observed outcomes</span><strong id="stat-observations">—</strong></div>
+            <div><span>Stable factors</span><strong id="stat-factors">—</strong></div>
+            <div><span>Matrix density</span><strong id="stat-density">—</strong></div>
+            <div><span>Observed success</span><strong id="stat-success">—</strong></div>
+          </aside>
+        </div>
+
+        <div class="comparison-block">
+          <div class="comparison-copy">
+            <p class="panel-label">Paper comparison</p>
+            <h3>Related benchmarks, different demands</h3>
+            <p>
+              Both suites evaluate repository-level software engineering, yet Multi-SWE-bench
+              places substantially more mass on configuration handling and API consistency.
+            </p>
+            <div class="legend" aria-label="Comparison legend">
+              <span><i class="legend-swatch swatch-a"></i>SWE-bench Verified</span>
+              <span><i class="legend-swatch swatch-b"></i>Multi-SWE-bench</span>
+            </div>
+          </div>
+          <div id="benchmark-comparison" class="comparison-chart"></div>
+        </div>
+      </section>
+
+      <section class="content-section section-shell" id="systems" aria-labelledby="systems-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">02 / System understanding</p>
+            <h2 id="systems-title">How do systems specialize?</h2>
+          </div>
+          <p>
+            Each cell is a system’s benchmark-relative specialization, δ. Positive values indicate
+            relative strength after controlling for overall ability and semantic item difficulty.
+          </p>
+        </div>
+
+        <div class="control-row control-row-split">
+          <div>
+            <label for="system-benchmark-select">Benchmark</label>
+            <select id="system-benchmark-select"></select>
+          </div>
+          <div class="heatmap-scale" aria-label="Heatmap scale">
+            <span>relative weakness</span><i></i><span>relative strength</span>
+          </div>
+        </div>
+
+        <div class="heatmap-panel">
+          <div class="panel-heading heatmap-heading">
+            <div>
+              <p class="panel-label">All systems × all factors</p>
+              <h3 id="heatmap-title">—</h3>
+            </div>
+            <label class="search-field" for="system-search">
+              <span>Filter systems</span>
+              <input id="system-search" type="search" placeholder="Search by system name" />
+            </label>
+          </div>
+          <div id="system-heatmap" class="heatmap-scroll" tabindex="0" aria-live="polite"></div>
+          <p class="chart-note">Scroll horizontally for all factors. Hover or focus a cell for its exact value.</p>
+        </div>
+
+        <div class="system-comparison">
+          <div class="system-comparison-head">
+            <div>
+              <p class="panel-label">Pairwise profile comparison</p>
+              <h3>Similar scores can hide different capabilities.</h3>
+            </div>
+            <div class="pair-controls">
+              <label for="system-a-select">System A<select id="system-a-select"></select></label>
+              <span aria-hidden="true">vs.</span>
+              <label for="system-b-select">System B<select id="system-b-select"></select></label>
+            </div>
+          </div>
+          <div class="pair-summary" id="pair-summary"></div>
+          <div id="system-comparison-chart" class="diverging-chart"></div>
+        </div>
+      </section>
+
+      <section class="content-section section-shell factor-section" id="factors" aria-labelledby="factors-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">03 / Factor atlas</p>
+            <h2 id="factors-title">Browse every discovered factor.</h2>
+          </div>
+          <p>
+            Factor names and descriptions are generated from high-activating items and validated on
+            disjoint examples. The atlas contains all 147 stable factors used in the analysis.
+          </p>
+        </div>
+
+        <div class="factor-controls">
+          <label for="factor-benchmark-select">Benchmark<select id="factor-benchmark-select"></select></label>
+          <label for="factor-search">Search factors<input id="factor-search" type="search" placeholder="e.g. validation, graph, API" /></label>
+          <span id="factor-count" class="factor-count">—</span>
+        </div>
+        <div id="factor-list" class="factor-list" aria-live="polite"></div>
+      </section>
+
+      <section class="closing section-shell">
+        <p class="section-kicker">The takeaway</p>
+        <blockquote>
+          “Capability structure can be discovered from benchmark content and validated through
+          system behavior, rather than imposed by a fixed taxonomy.”
+        </blockquote>
+        <a href="#top">Back to top ↑</a>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <p>BenchScope · ICLR 2027</p>
+    </footer>
+
+
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
